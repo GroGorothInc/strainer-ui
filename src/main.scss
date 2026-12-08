@@ -6,3 +6,15 @@ body {
       font-size: $main-font-size;
     }
 }
+
+.cocktails__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+}
+
+.cocktails__list-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

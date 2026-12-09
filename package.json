@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "npm run lint -- --fix",
-    "format": "prettier --end-of-line auto --write \"src/**/*.ts\"",
-    "format:check": "prettier --end-of-line auto --check \"src/**/*.ts\"",
+    "format": "prettier --end-of-line auto --write \"**/*.{ts,js,css,scss,html}\"",
+    "format:check": "prettier --end-of-line auto --check \"**/*.{ts,js,css,scss,html}\"",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

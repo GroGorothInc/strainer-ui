@@ -27,7 +27,7 @@ npm run dev
 
 Команда `npm run lint` запускает ESLint с проверкой форматирования Prettier и правилами, которые используют типы TypeScript.
 
-- `npm run format:check` проверяет форматирование TypeScript-файлов.
+- `npm run format:check` проверяет форматирование файлов TypeScript, JavaScript, CSS, SCSS и HTML.
 - `npm run format` форматирует файлы, а `npm run lint:fix` применяет исправления ESLint.
 
 Чтобы отдельно проверить типы TypeScript, выполните команду.

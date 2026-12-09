@@ -1,0 +1,61 @@
+﻿:root {
+  --paper: #f6efdf;
+  --ink: #32251f;
+  --wine: #521f25;
+  --deep: #381419;
+  --umber: #69574b;
+  --rule: #cdbea8;
+  --brass: #71532b;
+  --tint: #e9decc;
+  --page-background:
+    radial-gradient(ellipse at 50% 12%, #fcf3e2, transparent 75%), var(--paper);
+  --wine-background:
+    radial-gradient(ellipse at 45% 0%, #692329, transparent 80%), var(--wine);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --portrait: clamp(120px, 13vw, 176px);
+  --radius: 4px;
+  --shadow: none;
+  --display: 76px/84px Georgia, serif;
+  --title: 32px/36px Georgia, serif;
+  --body: 16px/24px "Segoe UI", sans-serif;
+  --control: 600 14px/20px "Segoe UI", sans-serif;
+  --caption: 13px/20px "Segoe UI", sans-serif;
+  --wordmark: 28px/32px Georgia, serif;
+  --page: 1440px;
+  --columns: 12;
+  --span: 3;
+  --gutter: 24px;
+  --margin: 64px;
+  --ratio: 4/5;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root {
+    --columns: 6;
+    --span: 2;
+    --gutter: 16px;
+    --margin: 32px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --columns: 4;
+    --span: 2;
+    --gutter: 12px;
+    --margin: 16px;
+    --ratio: 1;
+    --portrait: clamp(96px, 27vw, 136px);
+    --display: 44px/44px Georgia, serif;
+    --title: 21px/24px Georgia, serif;
+    --caption: 12px/16px "Segoe UI", sans-serif;
+    --wordmark: 24px/28px Georgia, serif;
+  }
+}

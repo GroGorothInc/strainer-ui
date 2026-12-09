@@ -1,3 +1,3 @@
 export function testFunction(message: unknown) {
-    console.log(message);
+  console.log(message);
 }

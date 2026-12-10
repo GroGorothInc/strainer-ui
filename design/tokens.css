@@ -62,6 +62,7 @@
 
 /* Токены шапки после рефакторинга */
 :root {
+  /* Формула держит предел около 12px у 768px, оставляя место поиску, и повышает его с шириной окна. */
   --header-spacing-limit: max(var(--s3), 10vw - 65px);
   --header-column-gap: min(3vw, 52px, var(--header-spacing-limit));
   --header-divider-padding: min(3vw, 44px, var(--header-spacing-limit));

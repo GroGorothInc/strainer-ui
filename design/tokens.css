@@ -59,3 +59,12 @@
     --wordmark: 24px/28px Georgia, serif;
   }
 }
+
+/* Токены шапки после рефакторинга */
+:root {
+  --header-spacing-limit: max(var(--s3), 10vw - 65px);
+  --header-column-gap: min(3vw, 52px, var(--header-spacing-limit));
+  --header-divider-padding: min(3vw, 44px, var(--header-spacing-limit));
+  --header-account-gap: min(2.6vw, 40px, var(--header-spacing-limit));
+  --header-wide-padding: min(4vw, 70px);
+}

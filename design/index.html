@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#521f25" />
+    <title>Каталог · Strainer</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="catalog.css" />
+    <script src="catalog.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.2 15.2 5 5" />
+      </symbol>
+      <symbol id="icon-bookmark" viewBox="0 0 24 24">
+        <path d="M5 3h14v18l-7-5-7 5z" />
+      </symbol>
+      <symbol id="icon-profile" viewBox="0 0 24 24">
+        <circle cx="12" cy="6" r="4" />
+        <path d="M3 21c0-5 3.5-8 9-8s9 3 9 8z" />
+      </symbol>
+      <symbol id="icon-glass" viewBox="0 0 24 24">
+        <path d="M3 4h18l-9 10zM12 14v7m-4 0h8M6 8h12m2-6-5 7" />
+      </symbol>
+      <symbol id="icon-strainer" viewBox="0 0 32 32">
+        <g transform="rotate(18 16 16)">
+          <ellipse cx="16" cy="7" rx="12.5" ry="3.5" />
+          <path
+            d="M3.5 7c1.2 8 5.5 12 12.5 12s11.3-4 12.5-12M14.5 19v9.5h3V19M8 11l1.5 4.8m2-4 1 5.7m3.5-5.6V18m4.5-6.2-1 5.7m4.5-6.5-1.5 4.8"
+          />
+        </g>
+      </symbol>
+      <symbol id="flourish" viewBox="0 0 48 24">
+        <path
+          d="M1 12h46M46 12c-9 0-13-8-20-8 2 3 2 6-2 8 4 2 4 5 2 8 7 0 11-8 20-8ZM10 12c6 0 5-7 0-5 1 2 0 4-3 5 3 1 4 3 3 5 5 2 6-5 0-5Z"
+        />
+        <path fill="currentColor" d="m1 12 3-3 3 3-3 3z" />
+      </symbol>
+      <symbol id="frame-corner" viewBox="0 0 32 32">
+        <path
+          d="M2 30c1-13 9-21 17-21 6 0 7 7 2 7-4 0-4-6-1-10 3-4 7-4 10-4M2 18c9 2 15-4 12-9-2-3-6-1-5 2m7-6c1-4 6-5 8-2"
+        />
+      </symbol>
+    </svg>
+
+    <div class="page-frame" aria-hidden="true">
+      <svg><use href="#frame-corner" /></svg
+      ><svg><use href="#frame-corner" /></svg>
+      <svg><use href="#frame-corner" /></svg
+      ><svg><use href="#frame-corner" /></svg>
+    </div>
+
+    <header class="masthead">
+      <div class="header-inner">
+        <a class="brand" href="#" aria-label="Strainer — к началу страницы">
+          Strainer
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-strainer" />
+          </svg>
+        </a>
+        <a class="catalog-link" href="#catalog" aria-current="page">Каталог</a>
+        <div class="search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg>
+          <input
+            id="query"
+            type="search"
+            aria-label="Поиск по названию или ингредиенту"
+            placeholder="Поиск"
+          />
+        </div>
+        <nav class="account-nav" aria-label="Разделы">
+          <button type="button" disabled aria-label="Избранное">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-bookmark" /></svg
+            ><span>Избранное</span>
+          </button>
+          <button type="button" disabled aria-label="Профиль">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-profile" /></svg
+            ><span>Профиль</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-scene">
+          <div class="hero-backdrop" aria-hidden="true"></div>
+          <img
+            class="hero-bartender"
+            src="assets/bartender-shaking.png"
+            width="1441"
+            height="1091"
+            alt=""
+          />
+          <img
+            class="hero-capuchin"
+            src="assets/capuchin-polishing-glass.png"
+            width="1374"
+            height="1145"
+            alt=""
+          />
+          <div class="counter" aria-hidden="true"></div>
+          <div class="curtain" aria-hidden="true"></div>
+          <div class="hero-content">
+            <h1 id="hero-title">Что смешаем <em>сегодня?</em></h1>
+            <div class="hero-rule" aria-hidden="true"><i></i></div>
+            <button
+              class="hero-action"
+              id="choose-taste"
+              type="button"
+              aria-expanded="false"
+              aria-controls="taste-picker"
+            >
+              Помоги выбрать
+            </button>
+            <div class="taste-picker" id="taste-picker" hidden>
+              <p id="taste-prompt">Какой вкус хочется?</p>
+              <div
+                class="taste-options"
+                role="group"
+                aria-labelledby="taste-prompt"
+              >
+                <button type="button" aria-pressed="false">Освежающий</button>
+                <button type="button" aria-pressed="false">Сладкий</button>
+                <button type="button" aria-pressed="false">Кислый</button>
+                <button type="button" aria-pressed="false">Горький</button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-frame" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <svg class="flourish" aria-hidden="true">
+            <use href="#flourish" />
+          </svg>
+          <h2 id="catalog-title">Каталог</h2>
+          <svg class="flourish" aria-hidden="true">
+            <use href="#flourish" />
+          </svg>
+        </div>
+        <div class="catalog-controls">
+          <select id="spirit" aria-label="Фильтр по основе">
+            <option value="">Все основы</option>
+            <option>Текила</option>
+            <option>Ром</option>
+            <option>Виски</option>
+            <option>Джин</option>
+            <option>Водка</option>
+          </select>
+          <p id="result-count" role="status"></p>
+          <select id="sort" aria-label="Порядок коктейлей">
+            <option value="">По подборке</option>
+            <option value="name">По алфавиту</option>
+          </select>
+        </div>
+        <div class="active-filters" id="active-filters" hidden>
+          <button id="clear-taste" type="button"></button>
+        </div>
+        <div class="card-grid" id="card-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>Коктейли не найдены</h3>
+          <button type="button" id="reset-search">Сбросить поиск</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Нижняя навигация">
+      <a href="#catalog" aria-current="page"
+        ><svg class="icon" aria-hidden="true"><use href="#icon-glass" /></svg
+        >Каталог</a
+      >
+      <button type="button" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#icon-bookmark" /></svg
+        >Избранное
+      </button>
+      <button type="button" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#icon-profile" /></svg
+        >Профиль
+      </button>
+    </nav>
+
+    <dialog
+      class="recipe-dialog"
+      id="recipe-dialog"
+      aria-labelledby="recipe-title"
+    >
+      <form class="recipe-close" method="dialog">
+        <button type="submit" aria-label="Закрыть рецепт" autofocus>×</button>
+      </form>
+      <div
+        class="recipe-view"
+        tabindex="0"
+        role="region"
+        aria-label="Рецепт коктейля"
+      >
+        <picture class="recipe-photo"><img alt="" /></picture>
+        <div class="recipe-paper">
+          <h2 id="recipe-title"></h2>
+          <p class="recipe-description"></p>
+          <dl class="recipe-facts">
+            <div>
+              <dt>Бокал</dt>
+              <dd id="recipe-glass"></dd>
+            </div>
+            <div>
+              <dt>Метод</dt>
+              <dd id="recipe-method"></dd>
+            </div>
+          </dl>
+          <h3>Ингредиенты</h3>
+          <ul class="recipe-ingredients"></ul>
+          <h3>Как приготовить</h3>
+          <ol class="recipe-steps" role="list"></ol>
+        </div>
+      </div>
+    </dialog>
+
+    <template id="card-template">
+      <article class="card">
+        <div class="card-outline"></div>
+        <div class="card-media">
+          <picture><img alt="" /></picture>
+          <button class="bookmark" type="button">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-bookmark" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-heading">
+          <h3>
+            <button
+              class="card-title"
+              type="button"
+              aria-haspopup="dialog"
+            ></button>
+          </h3>
+          <p class="card-tastes"></p>
+        </div>
+        <button class="recipe-toggle" type="button" aria-expanded="false">
+          Состав <i aria-hidden="true"></i>
+        </button>
+        <ul class="ingredients" hidden></ul>
+      </article>
+    </template>
+  </body>
+</html>

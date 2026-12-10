@@ -7,6 +7,61 @@
     <title>Strainer</title>
   </head>
   <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.2 15.2 5 5" />
+      </symbol>
+      <symbol id="icon-bookmark" viewBox="0 0 24 24">
+        <path d="M5 3h14v18l-7-5-7 5z" />
+      </symbol>
+      <symbol id="icon-profile" viewBox="0 0 24 24">
+        <circle cx="12" cy="6" r="4" />
+        <path d="M3 21c0-5 3.5-8 9-8s9 3 9 8z" />
+      </symbol>
+      <symbol id="icon-strainer" viewBox="0 0 32 32">
+        <g transform="rotate(18 16 16)">
+          <ellipse cx="16" cy="7" rx="12.5" ry="3.5" />
+          <path
+            d="M3.5 7c1.2 8 5.5 12 12.5 12s11.3-4 12.5-12M14.5 19v9.5h3V19M8 11l1.5 4.8m2-4 1 5.7m3.5-5.6V18m4.5-6.2-1 5.7m4.5-6.5-1.5 4.8"
+          />
+        </g>
+      </symbol>
+    </svg>
+
+    <header class="masthead">
+      <div class="header-content">
+        <a class="brand" href="#" aria-label="Strainer — к началу страницы">
+          Strainer
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-strainer" />
+          </svg>
+        </a>
+        <span class="catalog-link">Каталог</span>
+        <div class="search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg>
+          <input
+            id="query"
+            type="search"
+            aria-label="Поиск по названию или ингредиенту"
+            placeholder="Поиск"
+            disabled
+          />
+        </div>
+        <nav class="account-nav" aria-label="Разделы">
+          <button type="button" disabled aria-label="Избранное">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-bookmark" /></svg
+            ><span>Избранное</span>
+          </button>
+          <button type="button" disabled aria-label="Профиль">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-profile" /></svg
+            ><span>Профиль</span>
+          </button>
+        </nav>
+      </div>
+    </header>
     <h1 class="test" id="app">Strainer</h1>
     <script type="module" src="/src/main.ts"></script>
   </body>

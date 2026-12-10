@@ -3,6 +3,7 @@
 *::after {
   box-sizing: border-box;
 }
+
 [hidden] {
   display: none !important;
 }
@@ -33,12 +34,14 @@ button:disabled {
   cursor: default;
 }
 :focus-visible {
+  /* not used */
   outline: 2px solid var(--brass);
   outline-offset: 3px;
 }
 .masthead :focus-visible,
 .hero :focus-visible,
 .tabbar :focus-visible {
+  /* not used */
   outline-color: var(--paper);
 }
 .symbols {
@@ -47,6 +50,7 @@ button:disabled {
   height: 0;
   overflow: hidden;
 }
+
 .icon {
   width: 24px;
   height: 24px;
@@ -793,6 +797,7 @@ html:has(.recipe-dialog[open]) {
   .header-inner {
     padding-inline: clamp(26px, 4vw, 70px);
   }
+
   .hero {
     border-radius: 0 0 12px 12px;
   }

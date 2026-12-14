@@ -1,13 +1,11 @@
-@use "tokens";
-
 .masthead {
-  background: tokens.$wine-background;
-  color: tokens.$paper;
+  background: var(--wine-background);
+  color: var(--paper);
 
-  @media (min-width: tokens.$desktop) {
-    width: calc(min(100%, tokens.$page) - 2 * var(--margin));
+  @media (min-width: 1200px) {
+    width: calc(min(100%, var(--page)) - 2 * var(--margin));
     margin-inline: auto;
-    margin-block-start: tokens.$s4;
+    margin-block-start: var(--s4);
     border-radius: 12px 12px 0 0;
   }
 }
@@ -18,8 +16,8 @@
   min-height: 60px;
   padding-inline: var(--margin);
 
-  @media (min-width: tokens.$tablet) {
-    gap: tokens.$s6;
+  @media (min-width: 768px) {
+    gap: var(--s6);
   }
 }
 
@@ -29,32 +27,32 @@
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  gap: tokens.$s2;
+  gap: var(--s2);
   font: var(--wordmark);
   font-weight: bold;
   letter-spacing: 0.085em;
   text-transform: uppercase;
 
   &:focus-visible {
-    outline: 2px solid tokens.$paper;
+    outline: 2px solid var(--paper);
     outline-offset: 3px;
   }
 
-  span {
+  .brand-name {
     display: none;
   }
 
-  .icon {
+  .icon--logo {
     width: 36px;
     height: 36px;
   }
 
   @media (min-width: 375px) {
-    span {
+    .brand-name {
       display: inline;
     }
 
-    .icon {
+    .icon--logo {
       width: 30px;
       height: 24px;
     }
@@ -64,10 +62,10 @@
 .header-nav {
   display: flex;
   align-items: center;
-  gap: tokens.$s1;
+  gap: var(--s1);
   margin-inline-start: auto;
 
-  span {
+  .nav-label {
     display: none;
   }
 
@@ -75,7 +73,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: tokens.$s2;
+    gap: var(--s2);
     min-width: 44px;
     min-height: 44px;
     border: 0;
@@ -84,22 +82,11 @@
     opacity: 0.88;
   }
 
-  @media (min-width: tokens.$tablet) {
-    gap: tokens.$s6;
+  @media (min-width: 768px) {
+    gap: var(--s6);
 
-    span {
+    .nav-label {
       display: inline;
     }
   }
-}
-
-.icon {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex: none;
 }

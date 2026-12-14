@@ -1,8 +1,8 @@
 # Как разложить HTML, Sass и TypeScript по файлам
 
-В корневом `index.html` стили и скрипт подключены отдельно. Ссылка на `src/main.scss` в `<head>` позволяет браузеру запросить стили до выполнения `src/main.ts`. Через `@use` Sass объединяет `src/styles/tokens.scss`, базовые стили и стили шапки. [Разметка страницы](../index.html), [точка входа стилей](../src/main.scss), [HTML в Vite](https://vite.dev/guide/features.html#html).
+В корневом `index.html` стили и скрипт подключены отдельно. Ссылка на `src/main.scss` в `<head>` позволяет браузеру запросить стили до выполнения `src/main.ts`. Через `@use` Sass объединяет `src/styles/tokens.css`, базовые стили, стили иконок и шапки. [Разметка страницы](../index.html), [точка входа стилей](../src/main.scss), [HTML в Vite](https://vite.dev/guide/features.html#html).
 
-В стилях секций подключайте `@use "tokens";` для доступа к Sass-переменным, например `tokens.$paper` и `tokens.$tablet`. Типографика и адаптивные параметры сетки доступны через CSS-переменные, например `var(--wordmark)` и `var(--margin)`. [Токены приложения](../src/styles/tokens.scss).
+В стилях секций используйте CSS-переменные, например `var(--paper)`, `var(--wordmark)` и `var(--margin)`. Базовые значения рассчитаны на телефон. Для широких экранов указывайте ширину прямо в медиазапросах `min-width`. [Токены приложения](../src/styles/tokens.css).
 
 ## План структуры frontend до MVP
 
@@ -26,7 +26,9 @@ strainer-ui/
 └── src/
     ├── main.ts              # точка входа TypeScript для каталога
     ├── main.scss            # подключение стилей каталога
-    ├── assets/              # локальные изображения интерфейса
+    ├── assets/
+    │   ├── icons/           # иконки разделов в формате SVG
+    │   └── logo.svg         # знак Strainer
     ├── catalog/
     │   ├── catalog.ts       # состояние списка и поиск по названию
     │   └── card.ts          # обе стороны карточки
@@ -35,8 +37,9 @@ strainer-ui/
     │   ├── page.ts          # позже: чтение id из URL и показ рецепта
     │   └── recipe.ts        # позже: отображение рецепта
     └── styles/
-        ├── tokens.scss      # токены приложения и точки перестроения
+        ├── tokens.css       # дизайн-токены приложения
         ├── _base.scss       # базовые стили
+        ├── _icons.scss      # общие стили и SVG-маски иконок
         ├── _header.scss     # шапка
         ├── _hero.scss       # первый экран
         ├── _catalog.scss    # сетка и карточки
@@ -58,6 +61,18 @@ strainer-ui/
 ## Изображения каталога
 
 Локальные изображения интерфейса, например иллюстрации для hero, храним в `src/assets/`. Фотографии коктейлей загружаем по URL из API.
+
+### SVG-иконки
+
+Каждую одноцветную иконку интерфейса храним в отдельном SVG-файле в [src/assets/icons/](../src/assets/icons/). Знак Strainer хранится отдельно в [src/assets/logo.svg](../src/assets/logo.svg).
+
+В HTML для иконки используем отдельный элемент с классом `.icon` и модификатором. Например, в кнопке «Каталог» с доступным именем иконку скрываем от скринридеров.
+
+```html
+<span class="icon icon--catalog" aria-hidden="true"></span>
+```
+
+В [_icons.scss](../src/styles/_icons.scss) класс `.icon` задаёт общие стили и наследует цвет текста через `background-color: currentColor`. Каждый модификатор подключает свой SVG через `mask-image`.
 
 ## Когда понадобятся отдельные HTML-файлы
 

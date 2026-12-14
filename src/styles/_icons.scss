@@ -1,0 +1,26 @@
+.icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.icon--logo {
+  mask-image: url("../assets/logo.svg");
+}
+
+.icon--catalog {
+  mask-image: url("../assets/icons/catalog.svg");
+}
+
+.icon--bookmark {
+  mask-image: url("../assets/icons/bookmark.svg");
+}
+
+.icon--profile {
+  mask-image: url("../assets/icons/profile.svg");
+}

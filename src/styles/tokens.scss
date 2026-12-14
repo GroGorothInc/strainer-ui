@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --paper: #f6efdf;
   --ink: #32251f;
   --wine: #521f25;
@@ -38,10 +38,8 @@
   --margin: var(--s4);
   --ratio: 1;
   --portrait: clamp(96px, 27vw, 136px);
-}
 
-@media (min-width: 768px) {
-  :root {
+  @media (min-width: 768px) {
     --display: 76px/84px Georgia, serif;
     --title: 32px/36px Georgia, serif;
     --caption: 13px/20px "Segoe UI", sans-serif;
@@ -53,10 +51,8 @@
     --ratio: 4/5;
     --portrait: clamp(120px, 13vw, 176px);
   }
-}
 
-@media (min-width: 1200px) {
-  :root {
+  @media (min-width: 1200px) {
     --columns: 12;
     --span: 3;
     --gutter: var(--s6);

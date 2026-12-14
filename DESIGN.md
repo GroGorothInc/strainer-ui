@@ -6,7 +6,7 @@
 
 ## Редактируемый источник
 
-Токены приложения хранятся в [src/styles/tokens.css](./src/styles/tokens.css). Для просмотра прототипа откройте [design/index.html](./design/index.html) в браузере. Прототип использует отдельную таблицу стилей [design/tokens.css](./design/tokens.css).
+Токены приложения хранятся в [src/styles/tokens.scss](./src/styles/tokens.scss). Для просмотра прототипа откройте [design/index.html](./design/index.html) в браузере. Прототип использует отдельную таблицу стилей [design/tokens.css](./design/tokens.css).
 
 ## Каталог и просмотр рецепта
 

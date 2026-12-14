@@ -1,8 +1,8 @@
 # Как разложить HTML, Sass и TypeScript по файлам
 
-В корневом `index.html` стили и скрипт подключены отдельно. Ссылка на `src/main.scss` в `<head>` позволяет браузеру запросить стили до выполнения `src/main.ts`. Через `@use` Sass объединяет `src/styles/tokens.css`, базовые стили, стили иконок и шапки. [Разметка страницы](../index.html), [точка входа стилей](../src/main.scss), [HTML в Vite](https://vite.dev/guide/features.html#html).
+В корневом `index.html` стили и скрипт подключены отдельно. Ссылка на `src/main.scss` в `<head>` позволяет браузеру запросить стили до выполнения `src/main.ts`. Через `@use` Sass объединяет `src/styles/tokens.scss`, базовые стили, стили иконок и шапки. [Разметка страницы](../index.html), [точка входа стилей](../src/main.scss), [HTML в Vite](https://vite.dev/guide/features.html#html).
 
-В стилях секций используйте CSS-переменные, например `var(--paper)`, `var(--wordmark)` и `var(--margin)`. Базовые значения рассчитаны на телефон. Для широких экранов указывайте ширину прямо в медиазапросах `min-width`. [Токены приложения](../src/styles/tokens.css).
+В стилях секций используйте CSS-переменные, например `var(--paper)`, `var(--wordmark)` и `var(--margin)`. Базовые значения рассчитаны на телефон. В условиях `@media` указывайте ширину напрямую, например `@media (min-width: 768px)`. [Токены приложения](../src/styles/tokens.scss).
 
 ## План структуры frontend до MVP
 
@@ -37,7 +37,7 @@ strainer-ui/
     │   ├── page.ts          # позже: чтение id из URL и показ рецепта
     │   └── recipe.ts        # позже: отображение рецепта
     └── styles/
-        ├── tokens.css       # дизайн-токены приложения
+        ├── tokens.scss      # дизайн-токены приложения
         ├── _base.scss       # базовые стили
         ├── _icons.scss      # общие стили и SVG-маски иконок
         ├── _header.scss     # шапка

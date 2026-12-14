@@ -5,12 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Strainer</title>
+    <link rel="stylesheet" href="/src/main.scss" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <symbol id="icon-search" viewBox="0 0 24 24">
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="m15.2 15.2 5 5" />
+      <symbol id="icon-catalog" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
       </symbol>
       <symbol id="icon-bookmark" viewBox="0 0 24 24">
         <path d="M5 3h14v18l-7-5-7 5z" />
@@ -32,23 +35,17 @@
     <header class="masthead">
       <div class="header-content">
         <a class="brand" href="#" aria-label="Strainer — к началу страницы">
-          Strainer
+          <span>Strainer</span>
           <svg class="icon" aria-hidden="true">
             <use href="#icon-strainer" />
           </svg>
         </a>
-        <span class="catalog-link">Каталог</span>
-        <div class="search" role="search">
-          <svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg>
-          <input
-            id="query"
-            type="search"
-            aria-label="Поиск по названию или ингредиенту"
-            placeholder="Поиск"
-            disabled
-          />
-        </div>
-        <nav class="account-nav" aria-label="Разделы">
+        <nav class="header-nav" aria-label="Разделы">
+          <button type="button" disabled aria-label="Каталог">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-catalog" /></svg
+            ><span>Каталог</span>
+          </button>
           <button type="button" disabled aria-label="Избранное">
             <svg class="icon" aria-hidden="true">
               <use href="#icon-bookmark" /></svg

@@ -1,3 +1,5 @@
+@use "tokens";
+
 *,
 *::before,
 *::after {
@@ -6,8 +8,8 @@
 
 body {
   margin: 0;
-  background: var(--page-background);
-  color: var(--ink);
+  background: tokens.$page-background;
+  color: tokens.$ink;
   font: var(--body);
 }
 

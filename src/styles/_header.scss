@@ -3,8 +3,6 @@
   color: var(--paper);
 
   @media (min-width: 1200px) {
-    width: calc(min(100%, var(--page)) - 2 * var(--margin));
-    margin-inline: auto;
     margin-block-start: var(--s4);
     border-radius: 12px 12px 0 0;
   }

@@ -1,26 +1,36 @@
 :root {
   --paper: #f6efdf;
+  --paper-highlight: #fcf3e2;
   --ink: #32251f;
   --wine: #521f25;
+  --wine-highlight: #692329;
   --deep: #381419;
   --umber: #69574b;
   --rule: #cdbea8;
   --brass: #71532b;
+  --brass-light: #e7bb72;
   --tint: #e9decc;
+  --hero-title-stroke: #000;
   --page-background:
-    radial-gradient(ellipse at 50% 12%, #fcf3e2, transparent 75%), var(--paper);
+    radial-gradient(
+      ellipse at 50% 12%,
+      var(--paper-highlight),
+      transparent 75%
+    ),
+    var(--paper);
   --wine-background:
-    radial-gradient(ellipse at 45% 0%, #692329, transparent 80%), var(--wine);
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 20px;
-  --s6: 24px;
-  --s8: 32px;
-  --s10: 40px;
-  --s12: 48px;
-  --s16: 64px;
+    radial-gradient(ellipse at 45% 0%, var(--wine-highlight), transparent 80%),
+    var(--wine);
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
   --page: 1440px;
   --radius: 4px;
   --shadow: none;
@@ -34,8 +44,8 @@
 
   --columns: 4;
   --span: 2;
-  --gutter: var(--s3);
-  --margin: var(--s4);
+  --gutter: var(--spacing-3);
+  --margin: var(--spacing-4);
   --ratio: 1;
   --portrait: clamp(96px, 27vw, 136px);
 
@@ -46,8 +56,8 @@
     --wordmark: 28px/32px Georgia, serif;
 
     --columns: 6;
-    --gutter: var(--s4);
-    --margin: var(--s8);
+    --gutter: var(--spacing-4);
+    --margin: var(--spacing-8);
     --ratio: 4/5;
     --portrait: clamp(120px, 13vw, 176px);
   }
@@ -55,7 +65,7 @@
   @media (min-width: 1200px) {
     --columns: 12;
     --span: 3;
-    --gutter: var(--s6);
-    --margin: var(--s16);
+    --gutter: var(--spacing-6);
+    --margin: var(--spacing-16);
   }
 }

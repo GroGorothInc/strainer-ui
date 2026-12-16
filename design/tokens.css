@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --paper: #f6efdf;
   --ink: #32251f;
   --wine: #521f25;
@@ -11,16 +11,16 @@
     radial-gradient(ellipse at 50% 12%, #fcf3e2, transparent 75%), var(--paper);
   --wine-background:
     radial-gradient(ellipse at 45% 0%, #692329, transparent 80%), var(--wine);
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 20px;
-  --s6: 24px;
-  --s8: 32px;
-  --s10: 40px;
-  --s12: 48px;
-  --s16: 64px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
   --portrait: clamp(120px, 13vw, 176px);
   --radius: 4px;
   --shadow: none;

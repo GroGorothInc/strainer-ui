@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/src/main.scss" />
   </head>
   <body>
-    <header class="masthead">
+    <header class="masthead page-container">
       <div class="header-content">
         <a class="brand" href="#" aria-label="Strainer — к началу страницы">
           <span class="brand-name">Strainer</span>
@@ -30,7 +30,43 @@
         </nav>
       </div>
     </header>
-    <h1 class="test" id="app">Strainer</h1>
+    <main class="main page-container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-scene">
+          <div class="hero-decoration hero-background" aria-hidden="true"></div>
+          <img
+            src="./src/assets/images/bartender-shaking.webp"
+            alt=""
+            class="hero-image hero-bartender"
+          />
+          <div class="hero-content">
+            <h2 class="hero-title" id="hero-title">
+              Что смешаем <em>сегодня?</em>
+            </h2>
+            <div class="hero-rule" aria-hidden="true">
+              <span class="hero-rule-mark"></span>
+            </div>
+            <button class="hero-action" type="button" disabled>
+              Помоги выбрать
+            </button>
+          </div>
+          <div class="hero-capuchin" aria-hidden="true"></div>
+          <img
+            src="src/assets/images/bar-counter.webp"
+            alt=""
+            class="hero-image hero-decoration hero-counter"
+          />
+          <div
+            class="hero-decoration hero-curtain hero-curtain--left"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="hero-decoration hero-curtain hero-curtain--right"
+            aria-hidden="true"
+          ></div>
+        </div>
+      </section>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

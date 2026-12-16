@@ -1,0 +1,175 @@
+.hero {
+  background: var(--wine-background);
+  color: var(--paper);
+}
+
+.hero-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: clamp(130px, calc(var(--spacing-12) + 25vw), 300px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  grid-auto-flow: column;
+  justify-items: center;
+  padding-bottom: var(--spacing-2);
+
+  @media (min-width: 768px) {
+    padding-inline: 8%;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+}
+
+.hero-decoration {
+  position: absolute;
+}
+
+.hero-background {
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/images/bar-background.webp") center / cover
+    no-repeat;
+}
+
+.hero-counter {
+  inset: auto 0 0;
+  width: 100%;
+  height: 14px;
+}
+
+.hero-capuchin,
+.hero-curtain {
+  display: none;
+}
+
+.hero-curtain {
+  top: 0;
+  width: 10%;
+  height: 100%;
+
+  @media (min-width: 375px) {
+    background: url("../assets/images/curtain-tieback.webp") center / 100% 100%
+      no-repeat;
+  }
+
+  &--left {
+    left: 0;
+
+    @media (min-width: 375px) {
+      display: block;
+    }
+  }
+
+  &--right {
+    right: 0;
+    transform: scaleX(-1);
+
+    @media (min-width: 768px) {
+      display: block;
+    }
+  }
+}
+
+.hero-image {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.hero-bartender {
+  align-self: end;
+  object-fit: contain;
+  object-position: center bottom;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+.hero-capuchin {
+  @media (min-width: 1024px) {
+    display: block;
+    align-self: end;
+    height: 60%;
+    aspect-ratio: 6 / 5;
+    background: url("../assets/images/capuchin-polishing-glass.webp") center
+      bottom / contain no-repeat;
+  }
+}
+
+.hero-content {
+  align-self: center;
+  width: min(calc(100% - var(--spacing-4)), 302px);
+  text-align: center;
+}
+
+.hero-title {
+  font:
+    bold clamp(16px, 6vw, 32px) / 1.1 Georgia,
+    serif;
+  -webkit-text-stroke: 2px var(--hero-title-stroke);
+  paint-order: stroke fill;
+
+  em {
+    display: block;
+  }
+}
+
+.hero-rule,
+.hero-action {
+  width: min(60%, 158px);
+  margin-inline: auto;
+}
+
+.hero-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  height: var(--spacing-2);
+  margin-block: var(--spacing-1);
+  color: var(--brass-light);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+  }
+
+  @media (min-width: 768px) {
+    margin-block: var(--spacing-2);
+  }
+}
+
+.hero-rule-mark {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+
+  &::after {
+    position: absolute;
+    inset: -1px;
+    border: inherit;
+    content: "";
+    transform: rotate(45deg);
+  }
+}
+
+.hero-action {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: var(--spacing-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--wine);
+  font: var(--control);
+  font-size: clamp(14px, 2.2vw, 16px);
+  font-weight: 700;
+  line-height: 1.2;
+}

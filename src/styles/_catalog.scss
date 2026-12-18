@@ -23,9 +23,8 @@
     border: 1px solid var(--brass);
     border-radius: 25px;
     color: var(--wine);
-    font:
-      700 clamp(29px, 3.5vw, 44px)/1.05 Georgia,
-      serif;
+    font: var(--title);
+    font-weight: 700;
     text-align: center;
   }
 
@@ -71,6 +70,7 @@
 .catalog-card-back {
   display: grid;
   grid-area: 1 / 1;
+  grid-template-rows: auto auto 1fr auto;
   gap: var(--spacing-1);
   padding: var(--spacing-2);
   border: 1px solid var(--rule);
@@ -79,13 +79,11 @@
 }
 
 .catalog-card-front {
-  grid-template-rows: auto auto 1fr auto;
   background: var(--paper-highlight);
   text-align: center;
 }
 
 .catalog-card-back {
-  grid-template-rows: auto 1fr auto;
   background: var(--tint);
   transform: rotateY(180deg);
 
@@ -120,6 +118,7 @@
   color: var(--wine);
   font: var(--title);
   font-weight: 700;
+  text-align: center;
 }
 
 .catalog-card-tastes {

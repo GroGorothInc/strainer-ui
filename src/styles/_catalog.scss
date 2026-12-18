@@ -1,0 +1,175 @@
+.catalog {
+  display: grid;
+  gap: var(--spacing-2);
+  padding-block: var(--spacing-3);
+  padding-inline: var(--margin);
+}
+
+.catalog-heading {
+  display: flex;
+  align-items: center;
+  color: var(--brass);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid currentColor;
+  }
+
+  h2 {
+    min-width: clamp(156px, 22vw, 300px);
+    padding: 1px var(--spacing-4) var(--spacing-1);
+    border: 1px solid var(--brass);
+    border-radius: 25px;
+    color: var(--wine);
+    font: var(--title);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .icon--flourish {
+    width: clamp(25px, 4vw, 44px);
+  }
+
+  .icon--flourish:last-child {
+    transform: scaleX(-1);
+  }
+}
+
+.catalog-count {
+  color: var(--umber);
+  font: var(--caption);
+  text-align: center;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.catalog-card {
+  grid-column: span var(--span);
+  min-width: 0;
+  perspective: 1000px;
+}
+
+.catalog-card-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  transform-style: preserve-3d;
+  transition: transform 250ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.catalog-card-front,
+.catalog-card-back {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--spacing-1);
+  padding: var(--spacing-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+}
+
+.catalog-card-front {
+  background: var(--paper-highlight);
+  text-align: center;
+}
+
+.catalog-card-back {
+  background: var(--tint);
+  transform: rotateY(180deg);
+
+  h4 {
+    color: var(--wine);
+    font: var(--control);
+    text-align: center;
+  }
+}
+
+.catalog-card.is-flipped .catalog-card-inner {
+  transform: rotateY(180deg);
+}
+
+.catalog-card-photo {
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.catalog-card-title,
+.catalog-card-tastes {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.catalog-card-title {
+  color: var(--wine);
+  font: var(--title);
+  font-weight: 700;
+  text-align: center;
+}
+
+.catalog-card-tastes {
+  color: var(--umber);
+  font: var(--caption);
+  text-wrap: balance;
+}
+
+.catalog-card-ingredients {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-1);
+  font: var(--caption);
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-1);
+    overflow-wrap: anywhere;
+  }
+
+  span:last-child {
+    text-align: end;
+  }
+}
+
+.catalog-card-action {
+  min-height: 44px;
+  padding-inline: var(--spacing-2);
+  border: 1px solid var(--wine);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--wine);
+  font: var(--control);
+
+  &:enabled:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  &:enabled:active {
+    background: var(--wine);
+    color: var(--paper);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    border-color: var(--rule);
+    color: var(--umber);
+  }
+}
